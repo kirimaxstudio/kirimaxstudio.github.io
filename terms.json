@@ -50,10 +50,6 @@
   "links_title": "Документы игр и помощь",
   "links": [
     {
-      "label": "Car Evolution для Android · Политика конфиденциальности",
-      "url": "/"
-    },
-    {
       "label": "Как проверить историю платежей в RuStore",
       "url": "https://www.rustore.ru/help/users/purchases-and-returns/payment-history"
     },

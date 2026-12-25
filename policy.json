@@ -1,11 +1,16 @@
 {
   "brand": "Kirimax",
+  "developer_name": "Яковлев Максим Петрович",
+  "support_email": "kirimaxstudio@yandex.ru",
+  "public_url": "https://kirimaxstudio.github.io/car-evolution/privacy/",
+  "developer_inn": "344208922799",
+  "developer_ogrnip": "326344300148360",
+  "developer_address": "Россия, г. Волгоград",
+  "developer_status": "Индивидуальный предприниматель (ИП)",
+  "platform": "Android",
   "game": "Car Evolution",
   "package": "com.kirimaxstudio.car_evolution",
   "date": "25 декабря 2026 года",
-  "developer_name": "Яковлев Максим Петрович",
-  "support_email": "kirimaxstudio@yandex.ru",
-  "public_url": "https://kirimaxstudio.github.io/",
   "sections": [
     {
       "title": "К какой версии относится политика",
@@ -71,10 +76,6 @@
     }
   ],
   "age_rating": "12+",
-  "developer_inn": "344208922799",
-  "developer_ogrnip": "326344300148360",
-  "developer_address": "Россия, г. Волгоград",
-  "developer_status": "Индивидуальный предприниматель (ИП)",
   "title": "Политика конфиденциальности",
   "summary": [
     "Прогресс хранится на устройстве. После удаления игры он может быть потерян.",
