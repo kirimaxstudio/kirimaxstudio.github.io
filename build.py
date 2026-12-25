@@ -14,6 +14,8 @@ def render(data):
         contact.append("Статус: " + data["developer_status"])
     if data.get("developer_inn", "").strip():
         contact.append("ИНН: " + data["developer_inn"])
+    if data.get("developer_ogrnip", "").strip():
+        contact.append("ОГРНИП: " + data["developer_ogrnip"])
     if data.get("developer_address", "").strip():
         contact.append("Адрес для обращений: " + data["developer_address"])
     if data.get("support_email", "").strip():
