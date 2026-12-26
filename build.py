@@ -101,7 +101,7 @@ def document(studio, doc, games=None):
 
 def game_card(studio, slug, game, has_icon):
     title = esc(game["game"])
-    meta = esc(game["platform"] + " · " + game["age_rating"])
+    meta = esc(" · ".join(filter(None, (game["platform"], game.get("age_rating")))))
     icon = f'<img src="/icons/{slug}.png" width="92" height="92" alt="">' if has_icon else ""
     # The original game and bookmarks used /, /index.html and their section IDs.
     inline = ""
@@ -159,16 +159,18 @@ def build(source, output, check):
         game = read(path)
         if game.keys() & studio.keys():
             raise ValueError(f"Shared details belong in studio.json: {path}")
-        for key in ("game", "platform", "age_rating", "title", "date", "sections", "summary"):
+        for key in ("game", "platform", "title", "date", "sections", "summary"):
             if not game.get(key):
                 raise ValueError(f"Missing {key} in {path}")
+        if slug == LEGACY and not game.get("age_rating"):
+            raise ValueError("Missing legacy age rating")
         games[slug] = game
     if LEGACY not in games:
         raise ValueError("The original Car Evolution links must remain available")
     pages = {output: layout(studio, "/", "Документы игр", home(studio, games, source))}
     for slug, doc in [(None, terms), *games.items()]:
         route = url_for(slug) if slug else "/terms/"
-        scope = " · ".join([doc["game"], doc["platform"], doc["age_rating"]]) if slug else "Все игры студии"
+        scope = " · ".join(filter(None, (doc["game"], doc["platform"], doc.get("age_rating")))) if slug else "Все игры студии"
         title = doc["title"]
         body = f'<p class="scope">{esc(scope)}</p>\n<h1>{esc(title)}</h1>\n'
         body += document(studio, doc, None if slug else games)
